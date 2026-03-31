@@ -1,0 +1,45 @@
+MoneyMate Business Requirements Document (BRD)
+
+1. Product Overview
+MoneyMate is a mobile-first personal finance web application built for Indian students and young adults (aged 16–30). It is designed to help users track budgets, set savings goals, learn investing basics, and receive AI-powered financial advisory through an intuitive, gamified interface.
+
+2. Problem Statement
+Gen-Z and young adults in India often lack structured financial education and find traditional finance apps intimidating, overly complex, or judgmental. There is a need for a relatable, simplified, and engaging tool to foster healthy financial habits, encourage early investing, and provide bite-sized, actionable financial advice.
+
+3. Business Goals
+- Drive user engagement and daily retention through gamification (streaks, XP, badges).
+- Simplify personal finance for the younger demographic.
+- Establish an ecosystem where young users convert from non-trackers to active savers and investors.
+- Eventually partner with financial service providers (brokers, banks) for localized execution.
+
+4. Target Audience
+Indian students and young adults (16–30 years old), encompassing high school/college students, part-time workers, freshers, and early working professionals.
+
+5. Market Size Opportunity
+India has a massive youth population, with over 300 million people in Gen Z. As this demographic enters the workforce, they have growing disposable incomes but require financial literacy and guidance. This presents a massive opportunity for accessible personal wellness and finance tools.
+
+6. Scalability Roadmap
+- Phase 1: MVP with core tracking, goal setting, gamification, and basic AI chat (Current).
+- Phase 2: Account Aggregator (Open Banking) integration for automated transaction importing.
+- Phase 3: Integration with investment platforms (e.g., Zerodha, Groww) directly within the app for one-click investing.
+- Phase 4: Social features, peer learning, and localized language support in multiple Indian languages.
+
+7. Expected Revenue Streams
+- Affiliate marketing / Lead generation: Referring users to platforms like Groww, Zerodha, ET Money, and CRED.
+- Freemium Model: Premium subscription unlocking advanced AI financial planning, detailed analytics, and custom tracking.
+- Sponsored financial literacy courses or educational content from verified creators.
+
+8. Key Features (Business Requirements)
+- AI Financial Advisor: A 24/7 personalized, encouraging AI advisor utilizing Anthropic's Claude.
+- Gamification Console: XP gain, daily streaks, and milestone badges (e.g., 'first_budget', 'saver_week') to build positive finance habits.
+- Expense & Income Management: Easy categorization and tracking for daily financial monitoring.
+- Interactive Goal Setter: Visual tracking for savings and aspirations with target amounts and monthly contributions.
+- Mobile-First Interface: Designed specifically for smartphones, ensuring accessibility on the go.
+
+9. Expected Outcomes
+- Increased financial literacy and awareness among the core user base.
+- Routine habit formation for tracking daily expenses and saving via streak-based motivation.
+- High user retention driven by gamification and personalized AI advisory.
+
+10. Vision
+To become the go-to financial companion for young Indians, transforming them from financial novices into confident, financially resilient adults through the power of AI, gamification, and education.

@@ -1,0 +1,46 @@
+MoneyMate Technical Requirements Document (TRD)
+
+1. Vision
+Build a highly responsive, mobile-first web app that seamlessly integrates personal finance management with an intelligent, generative AI assistant while maintaining a lightweight, scalable architecture for fast concurrent reads and writes.
+
+2. Problem
+Developing a finance app requires robust security for user data (JWT, bcrypt hashing), reliable local and server-side state management, a seamless mobile-optimized UI (max-width: 430px), and a responsive AI advisory system that contextually understands a user's financial profile without exhibiting high latency.
+
+3. Solution
+Utilize a modern React (Vite) frontend with Tailwind CSS and Framer Motion to deliver a smooth, app-like experience on mobile layouts. Back this with a fast, lightweight Node.js/Express server and an SQLite database configured for WAL (Write-Ahead Logging) to enable rapid concurrent transactions. Integrate Anthropic's Claude AI via their SDK for intelligent, token-restricted (max_tokens: 300) financial recommendations.
+
+4. Core Features
+- JWT Authentication Strategy: Access tokens stored in localStorage (15m expiry) & Refresh tokens stored in httpOnly cookies (7d expiry) for XSS protection.
+- RESTful APIs: Endpoint groups for /auth, /transactions, /goals, /profile, and /chat.
+- Gamification Engine: Server-side XP calculation and milestone-based badge awarding (e.g., first_budget, saver_week).
+- AI Chat Engine: Claude-sonnet-4 integration with strict system prompts for contextual, jargon-free, encouraging Indian-focused financial advice under 100 words.
+- Global App Context: React Context API and useReducer managing transactions, goals, and profile states.
+
+5. User Flow
+- Onboarding & Registration: User registers via email/password, submits income_range, primary_goal, and money_habit. Client recieves accessToken and cookie-based refreshToken.
+- Dashboard Loading: Parallel GET requests to /transactions, /goals, and /profile using Axios with automatic 401 interception/token refreshing.
+- Logging Transactions & Goals: User posts income/expenses or goal deposits, server calculates XP rewards on successful commits.
+- Chat Interaction: User queries the AI; previous chat contexts and current financial profiles are formatted and passed to the Anthropic API.
+- Logout Strategy: Invalidation of the refresh token on the DB and clearing of the HttpOnly cookie.
+
+6. Tech Stack
+- Frontend: React 18.x (Vite), React Router Dom, Tailwind CSS, Framer Motion, Recharts, Lucide React, Axios, React Hot Toast.
+- Backend: Node.js, Express.js, cookie-parser, bcryptjs, jsonwebtoken, cors.
+- Database: SQLite via better-sqlite3 driver (Synchronous, high-performance querying in WAL mode).
+- AI: Anthropic Claude API (claude-sonnet-4-20250514) via @anthropic-ai/sdk.
+- recommendation system: Claude AI system prompt acting as a financial advisory layer (e.g., suggesting SIPs, apps like Groww, Zerodha, ET Money).
+
+7. Business Model
+Freemium/B2C approach utilizing minimal infrastructure costs (Vite static hosting + cheap Node.js/SQLite instance) scaling to premium tiers handling deeper AI integrations and potential affiliate links (brokerage referrals).
+
+8. Success Metrics
+- API Latency: Target < 200ms for standard CRUD endpoints.
+- AI Response Time: Target < 3-5 seconds per AI query execution.
+- System Uptime & Token Stability: Maintaining persistent sessions via reliable auto-refreshing of JWT access tokens.
+- Frontend App Performance: Smooth < 2s load time on standard 4G mobile networks.
+
+9. Future Scope
+- Backend Scale-up: Migration from SQLite to PostgreSQL as concurrent load exceeds SQLite's optimal boundaries.
+- Cross-Platform App: Wrapping the React frontend in Capacitor or migrating to React Native to deliver actual Android/iOS applications.
+- Live Bank Syncs: External API integration with Account Aggregators (AAs) in India (e.g., Setu, Finvu) for real-time transaction pooling.
+- Caching Layer: Implementing Redis to handle chat history, high-load JWT verifications, and user-streak logic.

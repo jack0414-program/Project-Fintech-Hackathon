@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="MoneyMate - Your smart personal finance tracking companion">
+    <meta name="theme-color" content="#6366F1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MoneyMate">
+    
+    <title>MoneyMate - Smart Finance Tracking</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="auth-container">
+                <div class="auth-illustration">
+                    <img src="assets/hero-illustration.svg" alt="Finance" class="hero-img">
+                </div>
+                <div class="auth-card">
+                    <div class="brand-header">
+                        <div class="brand-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h1>MoneyMate</h1>
+                        <p class="brand-tagline">Smart Finance Tracking</p>
+                    </div>
+                    <form id="login-form" class="auth-form">
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <input type="email" id="login-email" placeholder="Email address" required>
+                        </div>
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input type="password" id="login-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span>Sign In</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>or</span>
+                    </div>
+                    <p class="link-text">Don't have an account? <a href="#" onclick="showScreen('register-screen')">Create one</a></p>
+                    <div class="demo-hint">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Try demo: demo@moneymate.com / demo123</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Screen -->
+        <div id="register-screen" class="screen">
+            <div class="auth-container">
+                <div class="auth-illustration">
+                    <img src="assets/hero-illustration.svg" alt="Finance" class="hero-img">
+                </div>
+                <div class="auth-card">
+                    <div class="brand-header">
+                        <div class="brand-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h1>Create Account</h1>
+                        <p class="brand-tagline">Start your financial journey</p>
+                    </div>
+                    <form id="register-form" class="auth-form">
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <input type="text" id="register-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <input type="email" id="register-email" placeholder="Email address" required>
+                        </div>
+                        <div class="input-group">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input type="password" id="register-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span>Create Account</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>or</span>
+                    </div>
+                    <p class="link-text">Already have an account? <a href="#" onclick="showScreen('login-screen')">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard-screen" class="screen">
+            <div class="header-gradient">
+                <div class="header">
+                    <div>
+                        <p class="greeting-time" id="greeting-time">Good Morning</p>
+                        <h2 class="user-greeting"><span id="user-name">User</span> 👋</h2>
+                    </div>
+                    <div class="header-badges">
+                        <div class="xp-badge pulse"><span id="user-xp">0</span> XP</div>
+                        <div class="notification-badge">🔔</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="balance-card-premium">
+                <div class="balance-bg-pattern"></div>
+                <div class="balance-content">
+                    <p class="balance-label">Total Balance</p>
+                    <h1 class="balance-amount">₹<span id="total-balance">0.00</span></h1>
+                    <div class="balance-stats">
+                        <div class="stat-item">
+                            <span class="stat-icon">📈</span>
+                            <div>
+                                <p class="stat-value">₹<span id="monthly-income">0</span></p>
+                                <p class="stat-label">Income</p>
+                            </div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-icon">📉</span>
+                            <div>
+                                <p class="stat-value">₹<span id="monthly-expense">0</span></p>
+                                <p class="stat-label">Expenses</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="streak-badge">
+                        <span class="fire-icon">🔥</span>
+                        <span><span id="user-streak">0</span> day streak</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <button class="quick-btn income-btn" onclick="quickAddTransaction('income')">
+                    <span class="quick-icon">💰</span>
+                    <span>Add Income</span>
+                </button>
+                <button class="quick-btn expense-btn" onclick="quickAddTransaction('expense')">
+                    <span class="quick-icon">💸</span>
+                    <span>Add Expense</span>
+                </button>
+            </div>
+
+            <div class="section-header">
+                <h3>Spending Overview</h3>
+                <select id="chart-period" onchange="updateChartPeriod()" class="period-selector">
+                    <option value="week">This Week</option>
+                    <option value="month" selected>This Month</option>
+                    <option value="year">This Year</option>
+                </select>
+            </div>
+            <div class="chart-container">
+                <canvas id="spending-chart"></canvas>
+            </div>
+
+            <div class="section-header">
+                <h3>Recent Transactions</h3>
+                <a href="#" onclick="showAllTransactions()" class="see-all">See All →</a>
+            </div>
+            <div id="transactions-list" class="transactions-list"></div>
+
+            <div class="bottom-nav">
+                <button class="nav-btn active" onclick="showScreen('dashboard-screen')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('goals-screen')">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-label">Goals</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('analytics-screen')">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Analytics</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('profile-screen')">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Goals Screen -->
+        <div id="goals-screen" class="screen">
+            <div class="header-gradient">
+                <div class="header">
+                    <h2>Your Goals 🎯</h2>
+                    <button class="btn-icon" onclick="showModal('add-goal-modal')">
+                        <span>+</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="goals-summary">
+                <div class="summary-card">
+                    <p class="summary-label">Total Saved</p>
+                    <h3 class="summary-value">₹<span id="total-saved">0</span></h3>
+                </div>
+                <div class="summary-card">
+                    <p class="summary-label">Target Amount</p>
+                    <h3 class="summary-value">₹<span id="total-target">0</span></h3>
+                </div>
+            </div>
+            
+            <div id="goals-list" class="goals-list-premium"></div>
+            
+            <div class="bottom-nav">
+                <button class="nav-btn" onclick="showScreen('dashboard-screen')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-btn active" onclick="showScreen('goals-screen')">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-label">Goals</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('analytics-screen')">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Analytics</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('profile-screen')">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Analytics Screen -->
+        <div id="analytics-screen" class="screen">
+            <div class="header-gradient">
+                <div class="header">
+                    <h2>Analytics 📊</h2>
+                </div>
+            </div>
+            
+            <div class="analytics-cards">
+                <div class="analytics-card">
+                    <div class="analytics-icon">💰</div>
+                    <div>
+                        <p class="analytics-label">Avg. Daily Spending</p>
+                        <h3 class="analytics-value">₹<span id="avg-daily">0</span></h3>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-icon">📈</div>
+                    <div>
+                        <p class="analytics-label">Savings Rate</p>
+                        <h3 class="analytics-value"><span id="savings-rate">0</span>%</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <h3>Category Breakdown</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="category-chart"></canvas>
+            </div>
+            
+            <div class="section-header">
+                <h3>Top Categories</h3>
+            </div>
+            <div id="top-categories" class="top-categories"></div>
+            
+            <div class="bottom-nav">
+                <button class="nav-btn" onclick="showScreen('dashboard-screen')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('goals-screen')">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-label">Goals</span>
+                </button>
+                <button class="nav-btn active" onclick="showScreen('analytics-screen')">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Analytics</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('profile-screen')">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- All Transactions Screen -->
+        <div id="all-transactions-screen" class="screen">
+            <div class="header-gradient">
+                <div class="header">
+                    <button class="btn-icon" onclick="showScreen('dashboard-screen')">
+                        <span>←</span>
+                    </button>
+                    <h2>All Transactions</h2>
+                    <button class="btn-icon" onclick="showModal('add-transaction-modal')">
+                        <span>+</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="all-transactions-list" class="transactions-list" style="padding-bottom: 20px;"></div>
+        </div>
+
+        <!-- Learn Screen -->
+        <div id="learn-screen" class="screen">
+            <div class="header-gradient">
+                <div class="header">
+                    <h2>Learn Finance 📚</h2>
+                </div>
+            </div>
+            <p class="subtitle">Build your financial knowledge</p>
+            <div class="lessons-list-premium">
+                <div class="lesson-card-premium">
+                    <div class="lesson-icon-wrapper">
+                        <span class="lesson-emoji">💰</span>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Budgeting Basics</h4>
+                        <p>Learn how to create and stick to a budget</p>
+                        <div class="lesson-meta">
+                            <span class="lesson-duration">⏱️ 10 min</span>
+                            <span class="lesson-level">🟢 Beginner</span>
+                        </div>
+                    </div>
+                    <button class="lesson-btn">Start →</button>
+                </div>
+                <div class="lesson-card-premium">
+                    <div class="lesson-icon-wrapper">
+                        <span class="lesson-emoji">🏦</span>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Saving Strategies</h4>
+                        <p>Smart ways to save money every month</p>
+                        <div class="lesson-meta">
+                            <span class="lesson-duration">⏱️ 15 min</span>
+                            <span class="lesson-level">🟢 Beginner</span>
+                        </div>
+                    </div>
+                    <button class="lesson-btn">Start →</button>
+                </div>
+                <div class="lesson-card-premium">
+                    <div class="lesson-icon-wrapper">
+                        <span class="lesson-emoji">📈</span>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Investing 101</h4>
+                        <p>Introduction to stocks, mutual funds, and more</p>
+                        <div class="lesson-meta">
+                            <span class="lesson-duration">⏱️ 20 min</span>
+                            <span class="lesson-level">🟡 Intermediate</span>
+                        </div>
+                    </div>
+                    <button class="lesson-btn">Start →</button>
+                </div>
+                <div class="lesson-card-premium">
+                    <div class="lesson-icon-wrapper">
+                        <span class="lesson-emoji">🆘</span>
+                    </div>
+                    <div class="lesson-content">
+                        <h4>Emergency Fund</h4>
+                        <p>Why you need one and how to build it</p>
+                        <div class="lesson-meta">
+                            <span class="lesson-duration">⏱️ 12 min</span>
+                            <span class="lesson-level">🟢 Beginner</span>
+                        </div>
+                    </div>
+                    <button class="lesson-btn">Start →</button>
+                </div>
+            </div>
+            <div class="bottom-nav">
+                <button class="nav-btn" onclick="showScreen('dashboard-screen')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('goals-screen')">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-label">Goals</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('analytics-screen')">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Analytics</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('profile-screen')">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div id="profile-screen" class="screen">
+            <div class="header-gradient">
+                <div class="header">
+                    <h2>Profile</h2>
+                    <button class="btn-icon" onclick="logout()">
+                        <span>🚪</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="profile-card-premium">
+                <div class="avatar-premium">
+                    <span id="profile-initial">U</span>
+                    <div class="avatar-ring"></div>
+                </div>
+                <h3 id="profile-name">User</h3>
+                <p id="profile-email">user@example.com</p>
+                <div class="level-badge">
+                    <span class="level-icon">⭐</span>
+                    <span>Level <span id="user-level">1</span></span>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card-premium">
+                    <div class="stat-icon-wrapper">💎</div>
+                    <h2 id="profile-xp">0</h2>
+                    <p>Total XP</p>
+                    <div class="stat-progress">
+                        <div class="stat-progress-fill" style="width: 60%"></div>
+                    </div>
+                </div>
+                <div class="stat-card-premium">
+                    <div class="stat-icon-wrapper">🔥</div>
+                    <h2 id="profile-streak">0</h2>
+                    <p>Day Streak</p>
+                    <div class="stat-progress">
+                        <div class="stat-progress-fill" style="width: 40%"></div>
+                    </div>
+                </div>
+                <div class="stat-card-premium">
+                    <div class="stat-icon-wrapper">🏆</div>
+                    <h2 id="profile-badges">0</h2>
+                    <p>Badges</p>
+                    <div class="stat-progress">
+                        <div class="stat-progress-fill" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div class="stat-card-premium">
+                    <div class="stat-icon-wrapper">🎯</div>
+                    <h2 id="profile-goals">0</h2>
+                    <p>Goals</p>
+                    <div class="stat-progress">
+                        <div class="stat-progress-fill" style="width: 50%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>Settings</h3>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <span class="setting-icon">🔔</span>
+                        <span>Notifications</span>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-icon">🌙</span>
+                        <span>Dark Mode</span>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-icon">💰</span>
+                        <span>Currency</span>
+                        <span class="setting-value">INR (₹)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-danger-premium" onclick="logout()">
+                <span>🚪</span>
+                <span>Logout</span>
+            </button>
+            
+            <div class="bottom-nav">
+                <button class="nav-btn" onclick="showScreen('dashboard-screen')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('goals-screen')">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-label">Goals</span>
+                </button>
+                <button class="nav-btn" onclick="showScreen('analytics-screen')">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Analytics</span>
+                </button>
+                <button class="nav-btn active" onclick="showScreen('profile-screen')">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div id="add-transaction-modal" class="modal">
+        <div class="modal-content">
+            <h3>Add Transaction</h3>
+            <form id="transaction-form">
+                <div class="type-selector">
+                    <button type="button" class="type-btn active" data-type="expense" onclick="selectType('expense')">Expense</button>
+                    <button type="button" class="type-btn" data-type="income" onclick="selectType('income')">Income</button>
+                </div>
+                <input type="number" id="tx-amount" placeholder="Amount" required>
+                <input type="text" id="tx-category" placeholder="Category (food, travel, etc.)" required>
+                <input type="text" id="tx-note" placeholder="Note (optional)">
+                <input type="date" id="tx-date" required>
+                <button type="submit" class="btn-primary">Add</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('add-transaction-modal')">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Goal Modal -->
+    <div id="add-goal-modal" class="modal">
+        <div class="modal-content">
+            <h3>Create New Goal</h3>
+            <form id="goal-form">
+                <input type="text" id="goal-name" placeholder="Goal Name" required>
+                <input type="number" id="goal-amount" placeholder="Target Amount" required>
+                <input type="text" id="goal-emoji" placeholder="Emoji (optional)" value="🎯">
+                <button type="submit" class="btn-primary">Create Goal</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('add-goal-modal')">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then((registration) => {
+                        console.log('ServiceWorker registered:', registration);
+                    })
+                    .catch((error) => {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+
+        // Install prompt for PWA
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            // Show install button or banner
+            console.log('PWA install prompt ready');
+        });
+    </script>
+</body>
+</html>
