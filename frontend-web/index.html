@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="MoneyMate - Your smart personal finance tracking companion">
+    <meta name="description" content="FinBot - Your smart personal finance tracking companion">
     <meta name="theme-color" content="#6366F1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="MoneyMate">
     
-    <title>MoneyMate - Smart Finance Tracking</title>
+    <title>FinBot - Smart Finance Tracking</title>
     
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json">
@@ -19,7 +19,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -31,6 +31,10 @@
         <!-- Login Screen -->
         <div id="login-screen" class="screen active">
             <div class="auth-container">
+                <div class="app-logo-header">
+                    <h1 class="app-logo-title">FinBot</h1>
+                    <p class="app-logo-subtitle">Smart Finance Tracking</p>
+                </div>
                 <div class="auth-illustration">
                     <img src="assets/hero-illustration.svg" alt="Finance" class="hero-img">
                 </div>
@@ -39,7 +43,7 @@
                         <div class="brand-icon">
                             <i class="fas fa-wallet"></i>
                         </div>
-                        <h1>MoneyMate</h1>
+                        <h1 class="brand-title">FinBot</h1>
                         <p class="brand-tagline">Smart Finance Tracking</p>
                     </div>
                     <form id="login-form" class="auth-form">
@@ -66,7 +70,7 @@
                     <p class="link-text">Don't have an account? <a href="#" onclick="showScreen('register-screen')">Create one</a></p>
                     <div class="demo-hint">
                         <i class="fas fa-info-circle"></i>
-                        <span>Try demo: demo@moneymate.com / demo123</span>
+                        <span>Try demo: demo@finbot.com / demo123</span>
                     </div>
                 </div>
             </div>
@@ -75,6 +79,10 @@
         <!-- Register Screen -->
         <div id="register-screen" class="screen">
             <div class="auth-container">
+                <div class="app-logo-header">
+                    <h1 class="app-logo-title">FinBot</h1>
+                    <p class="app-logo-subtitle">Smart Finance Tracking</p>
+                </div>
                 <div class="auth-illustration">
                     <img src="assets/hero-illustration.svg" alt="Finance" class="hero-img">
                 </div>
@@ -83,7 +91,7 @@
                         <div class="brand-icon">
                             <i class="fas fa-wallet"></i>
                         </div>
-                        <h1>Create Account</h1>
+                        <h1 class="brand-title">FinBot</h1>
                         <p class="brand-tagline">Start your financial journey</p>
                     </div>
                     <form id="register-form" class="auth-form">
@@ -133,7 +141,7 @@
                 </div>
             </div>
             
-            <div class="balance-card-premium">
+            <div class="balance-card-premium hover-lift glow-pulse">
                 <div class="balance-bg-pattern"></div>
                 <div class="balance-content">
                     <p class="balance-label">Total Balance</p>
@@ -162,16 +170,21 @@
                 </div>
             </div>
 
-            <div class="quick-actions">
-                <button class="quick-btn income-btn" onclick="quickAddTransaction('income')">
+            <div class="quick-actions slide-in-up stagger-2">
+                <button class="quick-btn income-btn ripple-effect hover-lift" onclick="quickAddTransaction('income')">
                     <span class="quick-icon">💰</span>
                     <span>Add Income</span>
                 </button>
-                <button class="quick-btn expense-btn" onclick="quickAddTransaction('expense')">
+                <button class="quick-btn expense-btn ripple-effect hover-lift" onclick="quickAddTransaction('expense')">
                     <span class="quick-icon">💸</span>
                     <span>Add Expense</span>
                 </button>
             </div>
+
+            <div class="section-header">
+                <h3>🔮 Smart Predictions</h3>
+            </div>
+            <div id="predictive-insights" class="predictive-insights"></div>
 
             <div class="section-header">
                 <h3>Spending Overview</h3>
@@ -199,6 +212,10 @@
                 <button class="nav-btn" onclick="showScreen('goals-screen')">
                     <span class="nav-icon">🎯</span>
                     <span class="nav-label">Goals</span>
+                </button>
+                <button class="nav-btn" onclick="toggleAIChat()">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-label">AI Chat</span>
                 </button>
                 <button class="nav-btn" onclick="showScreen('analytics-screen')">
                     <span class="nav-icon">📊</span>
@@ -243,6 +260,10 @@
                 <button class="nav-btn active" onclick="showScreen('goals-screen')">
                     <span class="nav-icon">🎯</span>
                     <span class="nav-label">Goals</span>
+                </button>
+                <button class="nav-btn" onclick="toggleAIChat()">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-label">AI Chat</span>
                 </button>
                 <button class="nav-btn" onclick="showScreen('analytics-screen')">
                     <span class="nav-icon">📊</span>
@@ -300,6 +321,10 @@
                 <button class="nav-btn" onclick="showScreen('goals-screen')">
                     <span class="nav-icon">🎯</span>
                     <span class="nav-label">Goals</span>
+                </button>
+                <button class="nav-btn" onclick="toggleAIChat()">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-label">AI Chat</span>
                 </button>
                 <button class="nav-btn active" onclick="showScreen('analytics-screen')">
                     <span class="nav-icon">📊</span>
@@ -404,6 +429,10 @@
                     <span class="nav-icon">🎯</span>
                     <span class="nav-label">Goals</span>
                 </button>
+                <button class="nav-btn" onclick="toggleAIChat()">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-label">AI Chat</span>
+                </button>
                 <button class="nav-btn" onclick="showScreen('analytics-screen')">
                     <span class="nav-icon">📊</span>
                     <span class="nav-label">Analytics</span>
@@ -486,14 +515,6 @@
                         </label>
                     </div>
                     <div class="setting-item">
-                        <span class="setting-icon">🌙</span>
-                        <span>Dark Mode</span>
-                        <label class="toggle">
-                            <input type="checkbox" checked>
-                            <span class="toggle-slider"></span>
-                        </label>
-                    </div>
-                    <div class="setting-item">
                         <span class="setting-icon">💰</span>
                         <span>Currency</span>
                         <span class="setting-value">INR (₹)</span>
@@ -514,6 +535,10 @@
                 <button class="nav-btn" onclick="showScreen('goals-screen')">
                     <span class="nav-icon">🎯</span>
                     <span class="nav-label">Goals</span>
+                </button>
+                <button class="nav-btn" onclick="toggleAIChat()">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-label">AI Chat</span>
                 </button>
                 <button class="nav-btn" onclick="showScreen('analytics-screen')">
                     <span class="nav-icon">📊</span>
@@ -560,7 +585,55 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <!-- AI Chatbot FAB -->
+    <div class="ai-chat-fab" onclick="toggleAIChat()">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <!-- AI Chatbot Container -->
+    <div class="ai-chat-container" id="ai-chat-container">
+        <div class="ai-chat-header">
+            <h3>
+                <span class="ai-status"></span>
+                FinBot AI Advisor
+            </h3>
+            <button class="ai-close-btn" onclick="toggleAIChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="ai-chat-messages" id="ai-chat-messages">
+            <div class="ai-message bot">
+                <div class="ai-avatar">🤖</div>
+                <div class="ai-message-content">
+                    Hi! I'm FinBot, your AI financial advisor. I can help you with budgeting tips, savings strategies, investment advice, and answer any money-related questions! 💰
+                </div>
+            </div>
+        </div>
+        <div class="ai-suggestions">
+            <div class="ai-suggestion-chip" onclick="sendAISuggestion('How can I save more money?')">💡 Saving tips</div>
+            <div class="ai-suggestion-chip" onclick="sendAISuggestion('Budget advice for beginners')">📊 Budget help</div>
+            <div class="ai-suggestion-chip" onclick="sendAISuggestion('Investment strategies')">📈 Investing</div>
+        </div>
+        <div class="ai-chat-input-container">
+            <div class="ai-chat-input-wrapper">
+                <button class="voice-btn" id="voice-btn" onclick="toggleVoiceAssistant()" title="Voice input">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <input type="text" class="ai-chat-input" id="ai-chat-input" placeholder="Ask me anything about finance..." onkeypress="handleAIChatKeyPress(event)">
+                <button class="ai-send-btn" onclick="sendAIMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="voice-toggle">
+                <label class="voice-toggle-label">
+                    <input type="checkbox" id="voice-enabled" onchange="toggleVoiceResponse(this.checked)">
+                    <span>🔊 Voice responses</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=2.0"></script>
     
     <!-- PWA Service Worker Registration -->
     <script>

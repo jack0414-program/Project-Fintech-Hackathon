@@ -714,3 +714,387 @@ function updateChartPeriod() {
     // Reload transactions to update chart
     loadTransactions();
 }
+
+
+// AI Chatbot Functions
+function toggleAIChat() {
+    const container = document.getElementById('ai-chat-container');
+    container.classList.toggle('active');
+    
+    if (container.classList.contains('active')) {
+        document.getElementById('ai-chat-input').focus();
+    }
+}
+
+function handleAIChatKeyPress(event) {
+    if (event.key === 'Enter') {
+        sendAIMessage();
+    }
+}
+
+function sendAISuggestion(message) {
+    document.getElementById('ai-chat-input').value = message;
+    sendAIMessage();
+}
+
+async function sendAIMessage() {
+    const input = document.getElementById('ai-chat-input');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    // Add user message to chat
+    addAIMessage(message, 'user');
+    input.value = '';
+    
+    // Show typing indicator
+    showAITyping();
+    
+    try {
+        const response = await apiCall('/chat/message', {
+            method: 'POST',
+            body: JSON.stringify({ message })
+        });
+        
+        const data = await response.json();
+        
+        // Remove typing indicator
+        removeAITyping();
+        
+        if (response.ok) {
+            addAIMessage(data.response, 'bot');
+        } else {
+            addAIMessage('Sorry, I encountered an error. Please try again!', 'bot');
+        }
+    } catch (error) {
+        removeAITyping();
+        addAIMessage('Sorry, I\'m having trouble connecting. Please check if the backend is running!', 'bot');
+        console.error('AI Chat error:', error);
+    }
+}
+
+function addAIMessage(content, type) {
+    const messagesContainer = document.getElementById('ai-chat-messages');
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `ai-message ${type}`;
+    
+    const avatar = document.createElement('div');
+    avatar.className = 'ai-avatar';
+    avatar.textContent = type === 'bot' ? '🤖' : '👤';
+    
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'ai-message-content';
+    contentDiv.textContent = content;
+    
+    messageDiv.appendChild(avatar);
+    messageDiv.appendChild(contentDiv);
+    
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function showAITyping() {
+    const messagesContainer = document.getElementById('ai-chat-messages');
+    
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'ai-message bot';
+    typingDiv.id = 'ai-typing-indicator';
+    
+    const avatar = document.createElement('div');
+    avatar.className = 'ai-avatar';
+    avatar.textContent = '🤖';
+    
+    const typingContent = document.createElement('div');
+    typingContent.className = 'ai-typing';
+    typingContent.innerHTML = '<span></span><span></span><span></span>';
+    
+    typingDiv.appendChild(avatar);
+    typingDiv.appendChild(typingContent);
+    
+    messagesContainer.appendChild(typingDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function removeAITyping() {
+    const typingIndicator = document.getElementById('ai-typing-indicator');
+    if (typingIndicator) {
+        typingIndicator.remove();
+    }
+}
+
+
+// Voice Assistant Features
+let recognition = null;
+let synthesis = window.speechSynthesis;
+let isListening = false;
+
+function initVoiceAssistant() {
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-US';
+        
+        recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById('ai-chat-input').value = transcript;
+            sendAIMessage();
+            stopListening();
+        };
+        
+        recognition.onerror = function(event) {
+            console.error('Speech recognition error:', event.error);
+            stopListening();
+            showNotification('Voice recognition error. Please try again.', 'error');
+        };
+        
+        recognition.onend = function() {
+            stopListening();
+        };
+    }
+}
+
+function startListening() {
+    if (!recognition) {
+        initVoiceAssistant();
+    }
+    
+    if (recognition && !isListening) {
+        try {
+            recognition.start();
+            isListening = true;
+            updateVoiceButton(true);
+            showNotification('Listening... Speak now! 🎤', 'info');
+        } catch (error) {
+            console.error('Error starting recognition:', error);
+        }
+    }
+}
+
+function stopListening() {
+    if (recognition && isListening) {
+        recognition.stop();
+        isListening = false;
+        updateVoiceButton(false);
+    }
+}
+
+function updateVoiceButton(listening) {
+    const voiceBtn = document.getElementById('voice-btn');
+    if (voiceBtn) {
+        if (listening) {
+            voiceBtn.classList.add('listening');
+            voiceBtn.innerHTML = '<i class="fas fa-stop"></i>';
+        } else {
+            voiceBtn.classList.remove('listening');
+            voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+        }
+    }
+}
+
+function speakResponse(text) {
+    if (synthesis) {
+        // Cancel any ongoing speech
+        synthesis.cancel();
+        
+        // Create utterance
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 1.0;
+        utterance.pitch = 1.0;
+        utterance.volume = 1.0;
+        utterance.lang = 'en-US';
+        
+        // Speak
+        synthesis.speak(utterance);
+    }
+}
+
+function toggleVoiceAssistant() {
+    if (isListening) {
+        stopListening();
+    } else {
+        startListening();
+    }
+}
+
+// Initialize voice on page load
+document.addEventListener('DOMContentLoaded', () => {
+    initVoiceAssistant();
+});
+
+// Predictive Spending Analytics
+async function loadPredictiveSpending() {
+    try {
+        const response = await apiCall('/analytics/predictive');
+        const data = await response.json();
+        
+        if (response.ok) {
+            displayPredictiveInsights(data);
+        } else {
+            console.error('Predictive analytics error:', data);
+            showPredictivePlaceholder();
+        }
+    } catch (error) {
+        console.error('Error loading predictive spending:', error);
+        showPredictivePlaceholder();
+    }
+}
+
+function showPredictivePlaceholder() {
+    const container = document.getElementById('predictive-insights');
+    if (!container) return;
+    
+    container.innerHTML = `
+        <div class="insight-card info">
+            <div class="insight-icon">📊</div>
+            <div class="insight-content">
+                <h4>Building Your Profile</h4>
+                <p>Add more transactions to see personalized spending predictions and insights!</p>
+            </div>
+        </div>
+    `;
+}
+
+function displayPredictiveInsights(data) {
+    const container = document.getElementById('predictive-insights');
+    if (!container) {
+        console.error('Predictive insights container not found');
+        return;
+    }
+    
+    const insights = [];
+    
+    // Spending prediction
+    if (data.predicted_spending && data.predicted_spending > 0) {
+        insights.push({
+            icon: '📊',
+            title: 'Spending Forecast',
+            message: `Based on your patterns, you'll likely spend ₹${data.predicted_spending.toLocaleString()} this month.`,
+            type: 'info'
+        });
+    }
+    
+    // Budget warning
+    if (data.budget_warning) {
+        insights.push({
+            icon: '⚠️',
+            title: 'Budget Alert',
+            message: data.budget_warning,
+            type: 'warning'
+        });
+    }
+    
+    // Savings opportunity
+    if (data.savings_opportunity && data.savings_opportunity > 0) {
+        insights.push({
+            icon: '💰',
+            title: 'Savings Opportunity',
+            message: `You could save ₹${data.savings_opportunity.toLocaleString()} by reducing ${data.top_category} expenses.`,
+            type: 'success'
+        });
+    }
+    
+    // Unusual spending
+    if (data.unusual_spending) {
+        insights.push({
+            icon: '🔍',
+            title: 'Unusual Activity',
+            message: `Your ${data.unusual_category} spending is ${data.unusual_percent}% higher than usual.`,
+            type: 'warning'
+        });
+    }
+    
+    // If no insights, show placeholder
+    if (insights.length === 0) {
+        showPredictivePlaceholder();
+        return;
+    }
+    
+    // Render insights
+    container.innerHTML = insights.map(insight => `
+        <div class="insight-card ${insight.type}">
+            <div class="insight-icon">${insight.icon}</div>
+            <div class="insight-content">
+                <h4>${insight.title}</h4>
+                <p>${insight.message}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Enhanced AI message with voice support
+const originalSendAIMessage = sendAIMessage;
+sendAIMessage = async function() {
+    const input = document.getElementById('ai-chat-input');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    // Add user message to chat
+    addAIMessage(message, 'user');
+    input.value = '';
+    
+    // Show typing indicator
+    showAITyping();
+    
+    try {
+        const response = await apiCall('/chat/message', {
+            method: 'POST',
+            body: JSON.stringify({ message })
+        });
+        
+        const data = await response.json();
+        
+        // Remove typing indicator
+        removeAITyping();
+        
+        if (response.ok) {
+            addAIMessage(data.response, 'bot');
+            
+            // Speak response if voice is enabled
+            const voiceEnabled = localStorage.getItem('voiceEnabled') === 'true';
+            if (voiceEnabled) {
+                speakResponse(data.response);
+            }
+        } else {
+            addAIMessage('Sorry, I encountered an error. Please try again!', 'bot');
+        }
+    } catch (error) {
+        removeAITyping();
+        addAIMessage('Sorry, I\'m having trouble connecting. Please check if the backend is running!', 'bot');
+        console.error('AI Chat error:', error);
+    }
+};
+
+
+function toggleVoiceResponse(enabled) {
+    localStorage.setItem('voiceEnabled', enabled);
+    if (enabled) {
+        showNotification('Voice responses enabled! 🔊', 'success');
+    } else {
+        showNotification('Voice responses disabled', 'info');
+        if (synthesis) {
+            synthesis.cancel();
+        }
+    }
+}
+
+// Load voice preference
+document.addEventListener('DOMContentLoaded', () => {
+    const voiceEnabled = localStorage.getItem('voiceEnabled') === 'true';
+    const checkbox = document.getElementById('voice-enabled');
+    if (checkbox) {
+        checkbox.checked = voiceEnabled;
+    }
+});
+
+// Update loadDashboard to include predictions
+const originalLoadDashboard = loadDashboard;
+loadDashboard = async function() {
+    updateUserInfo();
+    await loadTransactions();
+    await loadGoals();
+    await loadPredictiveSpending();
+};

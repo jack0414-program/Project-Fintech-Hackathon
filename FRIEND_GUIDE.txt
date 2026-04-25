@@ -1,0 +1,103 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║          MONEYMATE - HOW TO OPEN THE APP                     ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+📋 WHAT YOU NEED:
+   ✓ Python installed (get it from python.org)
+   ✓ This project folder
+   ✓ A web browser (Chrome, Firefox, Edge, etc.)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 FIRST TIME ONLY - SETUP:
+
+   1. Double-click: check-setup.bat
+      → This checks if everything is ready
+      → If it says Python not found, install Python first!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 EVERY TIME YOU WANT TO USE THE APP:
+
+   STEP 1: Start the Backend
+   ┌────────────────────────────────────────┐
+   │ Double-click: run-backend.bat          │
+   │                                        │
+   │ A black window opens                   │
+   │ Wait for: "Running on http://..."      │
+   │ ⚠️  KEEP THIS WINDOW OPEN!             │
+   └────────────────────────────────────────┘
+
+   STEP 2: Start the Frontend
+   ┌────────────────────────────────────────┐
+   │ Double-click: run-web-frontend.bat     │
+   │                                        │
+   │ Another black window opens             │
+   │ Wait for: "Running at http://..."      │
+   │ ⚠️  KEEP THIS WINDOW OPEN TOO!         │
+   └────────────────────────────────────────┘
+
+   STEP 3: Open Your Browser
+   ┌────────────────────────────────────────┐
+   │ Go to: http://localhost:8000           │
+   │                                        │
+   │ Login with:                            │
+   │   Email: demo@moneymate.com            │
+   │   Password: demo123                    │
+   └────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ IF YOU SEE "ERROR CONNECTING TO SERVER":
+
+   Problem: The backend (step 1) isn't running
+
+   Solution:
+   → Make sure you did STEP 1 first
+   → Check that the black window is still open
+   → Look for "Running on http://127.0.0.1:5000" in that window
+   → If you closed it by accident, run run-backend.bat again
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ IF YOU SEE "LOCALHOST REFUSED TO CONNECT":
+
+   Problem: Neither server is running
+
+   Solution:
+   → Do BOTH step 1 AND step 2
+   → Both black windows need to be open
+   → Don't close them!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧪 TEST IF BACKEND IS WORKING:
+
+   Double-click: test-backend.bat
+   → This will tell you if the backend is running
+   → If it says "Backend is running" = ✅ Good!
+   → If it says "Backend is NOT running" = ❌ Start it!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 IMPORTANT TIPS:
+
+   • Both black windows MUST stay open while using the app
+   • If you close them, the app stops working
+   • To stop the app, just close both black windows
+   • Next time, just run the .bat files again
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 MORE HELP:
+
+   • START_HERE.md - Simple guide
+   • TROUBLESHOOTING.md - Detailed solutions
+   • QUICK_START.md - Quick reference
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 THAT'S IT! Enjoy MoneyMate!
+

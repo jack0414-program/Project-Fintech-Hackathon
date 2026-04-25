@@ -29,13 +29,6 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": [
-      [
-        "expo-screen-capture",
-        {
-          "preventScreenCapture": false
-        }
-      ]
-    ]
+    "plugins": []
   }
 }

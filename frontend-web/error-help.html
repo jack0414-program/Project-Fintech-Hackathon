@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate - Connection Help</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .error-icon {
+            font-size: 60px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .step-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .step-content {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+            border: 1px solid #28a745;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #5568d3;
+        }
+        
+        .file-list {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .file-list li {
+            margin: 8px 0;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="error-icon">⚠️</div>
+        <h1>Can't Connect to Backend Server</h1>
+        <p style="color: #666; margin-bottom: 30px;">
+            The MoneyMate app needs two servers running. It looks like the backend server isn't started yet.
+        </p>
+        
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">1</span>
+                Start the Backend Server
+            </div>
+            <div class="step-content">
+                Go to the project folder and double-click: <code>run-backend.bat</code>
+                <br><br>
+                A black window will open. Wait until you see:<br>
+                <code>Running on http://127.0.0.1:5000</code>
+                <br><br>
+                <strong>⚠️ Keep this window open!</strong>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">2</span>
+                Start the Frontend Server
+            </div>
+            <div class="step-content">
+                Double-click: <code>run-web-frontend.bat</code>
+                <br><br>
+                Another black window will open. Wait until you see:<br>
+                <code>Running at http://localhost:8000</code>
+                <br><br>
+                <strong>⚠️ Keep this window open too!</strong>
+            </div>
+        </div>
+        
+        <div class="step success">
+            <div class="step-title">
+                <span class="step-number">3</span>
+                Refresh This Page
+            </div>
+            <div class="step-content">
+                Once both servers are running, refresh this page or go to:<br>
+                <code>http://localhost:8000</code>
+            </div>
+        </div>
+        
+        <div class="step warning">
+            <div class="step-title">
+                💡 First Time Setup
+            </div>
+            <div class="step-content">
+                If this is your first time, run <code>check-setup.bat</code> first to make sure everything is installed correctly.
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding-top: 30px; border-top: 2px solid #e9ecef;">
+            <h3 style="color: #333; margin-bottom: 15px;">📚 Need More Help?</h3>
+            <div class="file-list">
+                <ul>
+                    <li><strong>FRIEND_GUIDE.txt</strong> - Visual step-by-step guide</li>
+                    <li><strong>START_HERE.md</strong> - Simple instructions</li>
+                    <li><strong>TROUBLESHOOTING.md</strong> - Detailed solutions</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="http://localhost:8000" class="btn">Try Again</a>
+        </div>
+    </div>
+</body>
+</html>
